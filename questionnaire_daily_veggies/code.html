@@ -115,7 +115,7 @@
 <!-- Top Navigation Anchor -->
 <header class="w-full sticky top-0 z-50 flex items-center px-6 py-4 bg-surface-container-low no-border tonal-shift">
 <div class="flex items-center gap-4 w-full">
-<a href="../home.html" class="active:scale-95 duration-200 text-green-800">
+<a href="../index.html" class="active:scale-95 duration-200 text-green-800">
 <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
 </a>
 <h1 class="font-headline font-bold text-lg text-green-900 tracking-tight">Nutrition Expert</h1>
@@ -158,7 +158,7 @@
 </main>
 <!-- Bottom Navigation -->
 <nav class="fixed bottom-0 w-full z-50 rounded-t-3xl bg-white/70 backdrop-blur-xl flex justify-around items-center px-4 pb-6 pt-3 shadow-[0_-4px_24px_0_rgba(76,97,108,0.1)] md:hidden">
-<a href="../home.html" class="flex flex-col items-center justify-center text-slate-500 hover:text-green-700 transition-all px-5 py-1">
+<a href="../index.html" class="flex flex-col items-center justify-center text-slate-500 hover:text-green-700 transition-all px-5 py-1">
 <span class="material-symbols-outlined" data-icon="description">description</span>
 <span class="font-['Lexend'] text-[11px] font-medium">Plan</span>
 </a>
@@ -183,7 +183,7 @@
 if (!sessionStorage.getItem('nutrition_session')) {
   document.body.innerHTML = '';
   alert('⚠️ Akses ditolak!\nSilakan masuk melalui halaman utama terlebih dahulu.');
-  window.location.href = '../home.html';
+  window.location.href = '../index.html';
 }
 
 // ============================================================

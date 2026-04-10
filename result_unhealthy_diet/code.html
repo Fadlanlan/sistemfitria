@@ -96,7 +96,7 @@
 <body class="bg-surface text-on-surface min-h-screen pb-32">
 <!-- TopAppBar -->
 <header class="w-full sticky top-0 z-50 bg-surface-container-low flex items-center px-6 py-4 w-full">
-<a href="../home.html" class="mr-4 text-green-800 active:scale-95 duration-200">
+<a href="../index.html" class="mr-4 text-green-800 active:scale-95 duration-200">
 <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
 </a>
 <h1 class="text-green-900 font-['Manrope'] font-bold text-lg tracking-tight">Nutrition Expert</h1>
@@ -225,7 +225,7 @@
 </main>
 <!-- BottomNavBar -->
 <nav class="fixed bottom-0 w-full z-50 rounded-t-3xl bg-white/70 backdrop-blur-xl shadow-[0_-4px_24px_0_rgba(76,97,108,0.1)] flex justify-around items-center px-4 pb-6 pt-3">
-<a class="flex flex-col items-center justify-center text-slate-500 font-['Lexend'] text-[11px] font-medium hover:text-green-700 transition-all duration-300" href="../home.html">
+<a class="flex flex-col items-center justify-center text-slate-500 font-['Lexend'] text-[11px] font-medium hover:text-green-700 transition-all duration-300" href="../index.html">
 <span class="material-symbols-outlined" data-icon="description">description</span>
 <span>Plan</span>
 </a>
@@ -253,7 +253,7 @@
   if (!hasSession) {
     document.body.innerHTML = '';
     alert('⚠️ Akses ditolak!\nSilakan masuk melalui halaman utama terlebih dahulu.');
-    window.location.href = '../home.html';
+    window.location.href = '../index.html';
   } else if (!quizDone) {
     document.body.innerHTML = '';
     alert('⚠️ Akses ditolak!\nSilakan selesaikan quiz terlebih dahulu untuk melihat hasil.');
