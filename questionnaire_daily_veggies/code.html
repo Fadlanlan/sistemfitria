@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nutrition Expert - Sistem Pakar Gizi</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Lexend:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#b14b6f",
+                    "inverse-surface": "#2c3228",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb1c7",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#e9f0e1",
+                    "surface-container-high": "#e3ebdc",
+                    "primary": "#0d631b",
+                    "secondary-container": "#cfe6f2",
+                    "surface-bright": "#f5fced",
+                    "surface-container-low": "#eff6e7",
+                    "inverse-primary": "#88d982",
+                    "primary-fixed-dim": "#88d982",
+                    "tertiary-fixed": "#ffd9e2",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#171d14",
+                    "on-tertiary-fixed-variant": "#7f2448",
+                    "surface-tint": "#1b6d24",
+                    "on-primary-fixed-variant": "#005312",
+                    "surface-container-highest": "#dee5d6",
+                    "primary-container": "#2e7d32",
+                    "outline-variant": "#bfcaba",
+                    "on-primary-container": "#cbffc2",
+                    "tertiary": "#923357",
+                    "surface": "#f5fced",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#4c616c",
+                    "outline": "#707a6c",
+                    "on-secondary-container": "#526772",
+                    "on-background": "#171d14",
+                    "on-surface-variant": "#40493d",
+                    "secondary-fixed-dim": "#b4cad6",
+                    "on-secondary-fixed-variant": "#354a53",
+                    "on-tertiary-container": "#ffedf0",
+                    "on-secondary-fixed": "#071e27",
+                    "background": "#f5fced",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#a3f69c",
+                    "secondary-fixed": "#cfe6f2",
+                    "surface-dim": "#d5dcce",
+                    "inverse-on-surface": "#ecf3e4",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#002204",
+                    "on-tertiary-fixed": "#3f001c",
+                    "surface-variant": "#dee5d6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Lexend"],
+                    "label": ["Lexend"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(24px);
+      }
+      /* Smooth fade-in animation for result section */
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in-up {
+        animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      @keyframes scaleIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      .animate-scale-in {
+        animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      /* Staggered children animations */
+      .stagger-1 { animation-delay: 0.1s; }
+      .stagger-2 { animation-delay: 0.2s; }
+      .stagger-3 { animation-delay: 0.3s; }
+      .stagger-4 { animation-delay: 0.4s; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col">
+<!-- Top Navigation Anchor -->
+<header class="w-full sticky top-0 z-50 flex items-center px-6 py-4 bg-surface-container-low no-border tonal-shift">
+<div class="flex items-center gap-4 w-full">
+<a href="../home.html" class="active:scale-95 duration-200 text-green-800">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</a>
+<h1 class="font-headline font-bold text-lg text-green-900 tracking-tight">Nutrition Expert</h1>
+</div>
+</header>
+<main class="flex-grow flex flex-col px-6 py-8 max-w-2xl mx-auto w-full">
+<!-- Progress Section: The Vitality Tracker -->
+<div class="mb-12" id="progress-section">
+<div class="flex justify-between items-end mb-4">
+<div>
+<span class="text-on-surface-variant font-label text-sm uppercase tracking-widest" id="step-label">Langkah 1 dari 5</span>
+<h2 class="font-headline font-extrabold text-3xl text-on-surface mt-1">Kebiasaan Harian</h2>
+</div>
+<div class="text-primary font-headline font-bold text-xl" id="progress-percent">20%</div>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full shadow-[0_0_8px_rgba(13,99,27,0.3)] transition-all duration-500 ease-out" id="progress-bar" style="width: 20%"></div>
+</div>
+</div>
+
+<!-- Question Canvas: Renders dynamically -->
+<div id="question-canvas">
+  <!-- Question cards are rendered here by JavaScript -->
+</div>
+
+<!-- Result Section (Hidden by default) -->
+<div class="hidden" id="result-section">
+</div>
+
+<!-- Action Area -->
+<div class="mt-auto pt-12 pb-24 flex flex-col gap-4" id="action-area">
+<button class="w-full py-4 px-8 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-full font-headline font-bold text-lg shadow-lg active:scale-[0.98] transition-transform flex items-center justify-center gap-2" id="btn-next">
+                Selanjutnya
+                <span class="material-symbols-outlined" data-icon="trending_flat">trending_flat</span>
+</button>
+<button class="w-full py-4 text-on-surface-variant font-medium hover:text-on-surface transition-colors" id="btn-skip">
+                Lewati pertanyaan ini
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-3xl bg-white/70 backdrop-blur-xl flex justify-around items-center px-4 pb-6 pt-3 shadow-[0_-4px_24px_0_rgba(76,97,108,0.1)] md:hidden">
+<a href="../home.html" class="flex flex-col items-center justify-center text-slate-500 hover:text-green-700 transition-all px-5 py-1">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-['Lexend'] text-[11px] font-medium">Plan</span>
+</a>
+<a href="../nutrition_log/code.html" class="flex flex-col items-center justify-center text-slate-500 hover:text-green-700 transition-all px-5 py-1">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-['Lexend'] text-[11px] font-medium">Log</span>
+</a>
+<a href="../questionnaire_daily_veggies/code.html" class="flex flex-col items-center justify-center bg-green-100 text-green-900 rounded-full px-5 py-1">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-['Lexend'] text-[11px] font-medium">Quiz</span>
+</a>
+<a href="../result_healthy_diet/code.html" class="flex flex-col items-center justify-center text-slate-500 hover:text-green-700 transition-all px-5 py-1">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Lexend'] text-[11px] font-medium">Result</span>
+</a>
+</nav>
+
+<script>
+// ============================================================
+// SECURITY: Access Control — Must come from Home page
+// ============================================================
+if (!sessionStorage.getItem('nutrition_session')) {
+  document.body.innerHTML = '';
+  alert('⚠️ Akses ditolak!\nSilakan masuk melalui halaman utama terlebih dahulu.');
+  window.location.href = '../home.html';
+}
+
+// ============================================================
+// NUTRITION EXPERT SYSTEM — Pure JavaScript (No Backend)
+// ============================================================
+
+// --- DATA: Questions ---
+const questions = [
+  {
+    id: 1,
+    category: "NUTRISI MIKRO",
+    text: "Apakah Anda makan sayur setiap hari?",
+    insight: "Konsumsi sayuran hijau harian membantu menjaga mikrobioma usus dan memberikan serat esensial untuk metabolisme energi yang stabil.",
+    icon: "eco",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDtl3Wmbd_yt_XmG4ZZXdo97Kc13BNkjPb7xsfUg62cSMlAvxr7SSDZwPt0hxkoAYGIStGxPbd6S5RB-xb6hXITTpHWVK0zbPpa4lM2DCup0vODQ6qAawq4GNaKxlBHdgcb2ax7hMhAGhPXQfzgJnxFlTkylABP8rQIUCw3witMf2Weyr8Ii1P-bttdmTRUDjwKUyagy7ogzyobutYXBu95DAD1-zNLdxZDWn939ypfqMqNvNnunvskqPgzOQge2efTX8-Pq4gQGU8"
+  },
+  {
+    id: 2,
+    category: "HIDRASI",
+    text: "Apakah Anda minum air putih yang cukup setiap hari?",
+    insight: "Hidrasi yang cukup (minimal 2 liter/hari) mendukung fungsi kognitif, metabolisme, dan kesehatan kulit Anda secara alami.",
+    icon: "water_drop",
+    image: null
+  },
+  {
+    id: 3,
+    category: "POLA MAKAN",
+    text: "Apakah Anda menghindari makanan cepat saji (fast food)?",
+    insight: "Konsumsi fast food yang berlebihan meningkatkan asupan natrium, lemak trans, dan kalori kosong yang dapat mengganggu keseimbangan metabolisme tubuh.",
+    icon: "no_meals",
+    image: null
+  },
+  {
+    id: 4,
+    category: "RUTINITAS",
+    text: "Apakah Anda sarapan secara teratur?",
+    insight: "Sarapan yang teratur dan bergizi membantu menstabilkan kadar gula darah di pagi hari dan meningkatkan konsentrasi serta energi sepanjang hari.",
+    icon: "free_breakfast",
+    image: null
+  },
+  {
+    id: 5,
+    category: "GULA",
+    text: "Apakah Anda membatasi konsumsi makanan manis?",
+    insight: "Mengurangi asupan gula tambahan membantu menurunkan risiko diabetes tipe 2, obesitas, dan peradangan kronis yang memengaruhi kesehatan jangka panjang.",
+    icon: "block",
+    image: null
+  }
+];
+
+// --- STATE ---
+let currentQuestion = 0;
+const answers = new Array(questions.length).fill(null); // null = unanswered
+
+// --- DOM REFERENCES ---
+const questionCanvas = document.getElementById('question-canvas');
+const resultSection = document.getElementById('result-section');
+const progressSection = document.getElementById('progress-section');
+const stepLabel = document.getElementById('step-label');
+const progressPercent = document.getElementById('progress-percent');
+const progressBar = document.getElementById('progress-bar');
+const btnNext = document.getElementById('btn-next');
+const btnSkip = document.getElementById('btn-skip');
+const actionArea = document.getElementById('action-area');
+
+// ============================================================
+// RENDER FUNCTIONS
+// ============================================================
+
+/**
+ * Renders the current question card into the DOM.
+ */
+function renderQuestion(index) {
+  const q = questions[index];
+  const selectedAnswer = answers[index];
+
+  // Build decorative image HTML (only for questions that have one)
+  const imageHTML = q.image ? `
+    <div class="absolute -top-6 -right-4 w-32 h-32 rounded-3xl overflow-hidden opacity-20 transform rotate-12 z-0">
+      <img class="w-full h-full object-cover" src="${q.image}" />
+    </div>
+  ` : '';
+
+  // Yes button state
+  const yesActive = selectedAnswer === 1;
+  const yesClasses = yesActive
+    ? 'bg-surface-container-highest border-2 border-primary'
+    : 'bg-surface-container-low border-2 border-transparent hover:bg-surface-container-highest';
+  const yesRadio = yesActive
+    ? '<div class="w-3 h-3 bg-primary rounded-full"></div>'
+    : '';
+  const yesCheck = yesActive
+    ? `<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>`
+    : '';
+
+  // No button state
+  const noActive = selectedAnswer === 0;
+  const noClasses = noActive
+    ? 'bg-surface-container-highest border-2 border-tertiary'
+    : 'bg-surface-container-low border-2 border-transparent hover:bg-surface-container-highest';
+  const noRadio = noActive
+    ? '<div class="w-3 h-3 bg-tertiary rounded-full"></div>'
+    : '';
+  const noCheck = noActive
+    ? `<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>`
+    : '';
+
+  questionCanvas.innerHTML = `
+    <div class="relative">
+      ${imageHTML}
+      <div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_32px_64px_-12px_rgba(76,97,108,0.08)] relative z-10">
+        <span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-medium mb-6">${q.category}</span>
+        <h3 class="font-headline font-bold text-2xl text-on-surface mb-8 leading-tight">
+          ${q.text}
+        </h3>
+        <!-- Input Options -->
+        <div class="space-y-4">
+          <!-- Option: Yes -->
+          <button id="btn-yes" class="w-full flex items-center justify-between p-5 rounded-xl text-left transition-all duration-300 ${yesClasses}">
+            <div class="flex items-center gap-4">
+              <div class="w-6 h-6 rounded-full border-2 ${yesActive ? 'border-primary' : 'border-outline-variant'} flex items-center justify-center">
+                ${yesRadio}
+              </div>
+              <span class="font-medium text-lg text-on-surface">Ya, tentu saja</span>
+            </div>
+            ${yesCheck}
+          </button>
+          <!-- Option: No -->
+          <button id="btn-no" class="w-full flex items-center justify-between p-5 rounded-xl text-left transition-all duration-300 ${noClasses}">
+            <div class="flex items-center gap-4">
+              <div class="w-6 h-6 rounded-full border-2 ${noActive ? 'border-tertiary' : 'border-outline-variant'} flex items-center justify-center">
+                ${noRadio}
+              </div>
+              <span class="font-medium text-lg text-on-surface">Tidak selalu</span>
+            </div>
+            ${noCheck}
+          </button>
+        </div>
+        <!-- Expert Context -->
+        <div class="mt-12 p-6 bg-surface-container-low rounded-xl border-l-4 border-tertiary">
+          <div class="flex gap-4">
+            <span class="material-symbols-outlined text-tertiary">lightbulb</span>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              <span class="font-bold text-tertiary">Mengapa ini penting?</span><br/>
+              ${q.insight}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Attach answer event listeners
+  document.getElementById('btn-yes').addEventListener('click', () => selectAnswer(1));
+  document.getElementById('btn-no').addEventListener('click', () => selectAnswer(0));
+}
+
+/**
+ * Updates the progress bar and step label.
+ */
+function updateProgress(index) {
+  const step = index + 1;
+  const percent = Math.round((step / questions.length) * 100);
+  stepLabel.textContent = `Langkah ${step} dari ${questions.length}`;
+  progressPercent.textContent = `${percent}%`;
+  progressBar.style.width = `${percent}%`;
+}
+
+// ============================================================
+// SCORING & DIAGNOSIS (IF-ELSE EXPERT SYSTEM)
+// ============================================================
+
+/**
+ * Calculates total score from answers.
+ * Each "Yes" (1) = 1 point, each "No" (0) or skipped (null → 0) = 0 points.
+ * @returns {number} Total score (0-5)
+ */
+function calculateScore() {
+  let score = 0;
+  for (let i = 0; i < answers.length; i++) {
+    if (answers[i] === 1) {
+      score += 1;
+    }
+  }
+  return score;
+}
+
+/**
+ * Determines diagnosis using IF-ELSE logic.
+ * @param {number} score - Total score (0-5)
+ * @returns {object} { diagnosis, recommendation, level, icon, color }
+ */
+function getDiagnosis(score) {
+  if (score >= 4) {
+    return {
+      diagnosis: "Pola Makan Sehat",
+      recommendation: "Pertahankan kebiasaan makan sehat Anda.",
+      level: "healthy",
+      icon: "verified",
+      color: "primary",
+      bgGradient: "from-primary to-primary-container",
+      detailText: "Selamat! Anda memiliki kebiasaan makan yang sangat baik. Pola makan Anda sudah mendekati ideal untuk kesehatan jangka panjang.",
+      tips: [
+        { icon: "restaurant_menu", title: "Variasi Protein", text: "Tambahkan variasi sumber protein nabati seperti tempe dan edamame untuk profil asam amino yang lebih lengkap." },
+        { icon: "fitness_center", title: "Sinkronisasi Olahraga", text: "Lakukan latihan ringan 30 menit setelah konsumsi karbohidrat utama untuk memaksimalkan energi." },
+        { icon: "dark_mode", title: "Jendela Tidur", text: "Selesaikan makan malam minimal 3 jam sebelum tidur untuk mendukung hormon leptin bekerja optimal." }
+      ]
+    };
+  } else if (score >= 2) {
+    return {
+      diagnosis: "Pola Makan Cukup Sehat",
+      recommendation: "Perbaiki beberapa kebiasaan makan agar lebih sehat.",
+      level: "moderate",
+      icon: "info",
+      color: "secondary",
+      bgGradient: "from-secondary to-secondary-container",
+      detailText: "Pola makan Anda sudah cukup baik, namun masih ada ruang untuk perbaikan. Beberapa kebiasaan perlu diperhatikan untuk mencapai nutrisi optimal.",
+      tips: [
+        { icon: "calendar_month", title: "Rencanakan Menu", text: "Siapkan menu mingguan agar pilihan makanan lebih terkontrol dan bergizi seimbang." },
+        { icon: "local_drink", title: "Tingkatkan Hidrasi", text: "Pastikan minum minimal 8 gelas air putih per hari untuk metabolisme yang optimal." },
+        { icon: "eco", title: "Tambah Sayuran", text: "Usahakan mengonsumsi minimal 3 porsi sayuran setiap hari untuk serat dan vitamin yang cukup." }
+      ]
+    };
+  } else {
+    return {
+      diagnosis: "Pola Makan Tidak Sehat",
+      recommendation: "Mulailah mengubah pola makan secara bertahap.",
+      level: "unhealthy",
+      icon: "warning",
+      color: "tertiary",
+      bgGradient: "from-tertiary to-tertiary-container",
+      detailText: "Pola makan Anda memerlukan perhatian segera. Perubahan kecil yang konsisten dapat memberikan dampak besar bagi kesehatan Anda.",
+      tips: [
+        { icon: "calendar_month", title: "Meal Prep", text: "Siapkan 3 porsi makanan sehat di akhir pekan untuk menghindari godaan fast food saat sibuk." },
+        { icon: "local_drink", title: "Minum Sebelum Makan", text: "Satu gelas air 15 menit sebelum makan membantu pencernaan dan kontrol porsi yang lebih baik." },
+        { icon: "eco", title: "Tambah Hijauan", text: "Bayam atau kangkung membantu menetralkan efek inflamasi dari makanan olahan." },
+        { icon: "alarm", title: "Atur Jam Tidur", text: "Kurang tidur memicu hormon ghrelin yang membuat Anda menginginkan makanan berlemak tinggi." }
+      ]
+    };
+  }
+}
+
+// ============================================================
+// RENDER RESULT
+// ============================================================
+
+/**
+ * Renders the final result section with score, diagnosis, and recommendation.
+ */
+function showResult() {
+  const score = calculateScore();
+  const result = getDiagnosis(score);
+  const scorePercent = Math.round((score / questions.length) * 100);
+
+  // SECURITY: Mark quiz as completed for result page access
+  sessionStorage.setItem('quiz_completed', 'true');
+  sessionStorage.setItem('quiz_score', score.toString());
+  sessionStorage.setItem('quiz_diagnosis', result.diagnosis);
+
+  // Determine colors based on level
+  let badgeBg, badgeText, scoreBg, scoreBarColor, iconStyle;
+  if (result.level === 'healthy') {
+    badgeBg = 'bg-primary-fixed';
+    badgeText = 'text-on-primary-fixed';
+    scoreBg = 'bg-primary';
+    scoreBarColor = 'bg-primary';
+    iconStyle = 'text-primary';
+  } else if (result.level === 'moderate') {
+    badgeBg = 'bg-secondary-container';
+    badgeText = 'text-on-secondary-container';
+    scoreBg = 'bg-secondary';
+    scoreBarColor = 'bg-secondary';
+    iconStyle = 'text-secondary';
+  } else {
+    badgeBg = 'bg-tertiary-fixed';
+    badgeText = 'text-on-tertiary-fixed';
+    scoreBg = 'bg-tertiary';
+    scoreBarColor = 'bg-tertiary';
+    iconStyle = 'text-tertiary';
+  }
+
+  // Build tips HTML
+  let tipsHTML = '';
+  result.tips.forEach((tip, i) => {
+    tipsHTML += `
+      <div class="flex gap-6 opacity-0 animate-fade-in-up stagger-${i + 1}">
+        <div class="flex-shrink-0 w-12 h-12 rounded-2xl ${result.level === 'healthy' ? 'bg-primary/10' : result.level === 'moderate' ? 'bg-secondary/10' : 'bg-tertiary/10'} flex items-center justify-center">
+          <span class="material-symbols-outlined ${iconStyle}">${tip.icon}</span>
+        </div>
+        <div>
+          <h5 class="font-headline font-bold text-lg mb-2">${tip.title}</h5>
+          <p class="font-body text-on-surface-variant leading-relaxed">${tip.text}</p>
+        </div>
+      </div>
+    `;
+  });
+
+  // Build answer summary
+  let summaryHTML = '';
+  questions.forEach((q, i) => {
+    const answered = answers[i] === 1;
+    summaryHTML += `
+      <div class="flex items-center gap-3 py-3 ${i < questions.length - 1 ? '' : ''}">
+        <span class="material-symbols-outlined ${answered ? 'text-primary' : 'text-tertiary'}" style="font-variation-settings: 'FILL' 1;">${answered ? 'check_circle' : 'cancel'}</span>
+        <span class="text-sm text-on-surface-variant flex-1">${q.text}</span>
+        <span class="text-xs font-bold ${answered ? 'text-primary' : 'text-tertiary'}">${answered ? 'Ya' : 'Tidak'}</span>
+      </div>
+    `;
+  });
+
+  resultSection.innerHTML = `
+    <!-- Hero Diagnosis -->
+    <section class="relative mb-10 opacity-0 animate-scale-in">
+      <div class="bg-surface-container-low rounded-[2rem] p-8 md:p-12 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-48 h-48 ${result.level === 'healthy' ? 'bg-primary/5' : result.level === 'moderate' ? 'bg-secondary/5' : 'bg-tertiary/5'} blur-[80px] rounded-full"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full ${badgeBg} ${badgeText} mb-6">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">${result.icon}</span>
+            <span class="font-label font-semibold text-sm">Diagnosis Berhasil</span>
+          </div>
+          <h2 class="font-headline font-extrabold text-4xl md:text-5xl text-on-surface leading-tight mb-4">${result.diagnosis}</h2>
+          <p class="font-body text-lg text-on-surface-variant leading-relaxed max-w-lg">${result.detailText}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Score Card -->
+    <section class="mb-10 opacity-0 animate-fade-in-up stagger-1">
+      <div class="bg-surface-container-lowest rounded-3xl p-8 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-headline font-bold text-xl">Skor Anda</h3>
+          <div class="font-headline font-extrabold text-3xl ${iconStyle}">${score}/${questions.length}</div>
+        </div>
+        <div class="w-full bg-surface-container-highest h-3 rounded-full mb-4 overflow-hidden">
+          <div class="${scoreBarColor} h-full rounded-full transition-all duration-1000 ease-out" style="width: ${scorePercent}%"></div>
+        </div>
+        <p class="text-on-surface-variant text-sm">${result.recommendation}</p>
+      </div>
+    </section>
+
+    <!-- Answer Summary -->
+    <section class="mb-10 opacity-0 animate-fade-in-up stagger-2">
+      <h3 class="font-headline font-bold text-xl mb-6">Ringkasan Jawaban</h3>
+      <div class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_4px_24px_rgba(0,0,0,0.03)] divide-y divide-surface-container-highest">
+        ${summaryHTML}
+      </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section class="mb-10 opacity-0 animate-fade-in-up stagger-3">
+      <div class="bg-surface-container-lowest p-10 rounded-[2rem] shadow-sm">
+        <h3 class="font-headline font-extrabold text-2xl mb-10 text-center">Rekomendasi Spesialis</h3>
+        <div class="space-y-10">
+          ${tipsHTML}
+        </div>
+      </div>
+    </section>
+
+    <!-- Retake Test -->
+    <section class="text-center py-8 opacity-0 animate-fade-in-up stagger-4">
+      <h4 class="font-headline font-bold text-xl mb-4">Ingin mengulang tes?</h4>
+      <p class="font-body text-on-surface-variant mb-8 max-w-md mx-auto">Anda dapat mengulang tes kapan saja untuk memperbarui diagnosis Anda.</p>
+      <button id="btn-retake" class="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r ${result.bgGradient} text-on-primary rounded-full font-headline font-bold text-lg shadow-lg hover:shadow-xl active:scale-95 transition-all">
+        <span class="material-symbols-outlined">refresh</span>
+        Ulangi Tes
+      </button>
+    </section>
+  `;
+
+  // Show result, hide quiz elements
+  questionCanvas.classList.add('hidden');
+  progressSection.classList.add('hidden');
+  actionArea.classList.add('hidden');
+  resultSection.classList.remove('hidden');
+
+  // Attach retake handler
+  document.getElementById('btn-retake').addEventListener('click', resetQuiz);
+}
+
+// ============================================================
+// EVENT HANDLERS
+// ============================================================
+
+/**
+ * Handles answer selection for current question.
+ * @param {number} value - 1 for Yes, 0 for No
+ */
+function selectAnswer(value) {
+  answers[currentQuestion] = value;
+  renderQuestion(currentQuestion); // Re-render to show selection state
+}
+
+/**
+ * Moves to the next question, or shows result if on last question.
+ */
+function goNext() {
+  // Default unanswered to 0 (No) when skipping
+  if (answers[currentQuestion] === null) {
+    answers[currentQuestion] = 0;
+  }
+
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    updateProgress(currentQuestion);
+    renderQuestion(currentQuestion);
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    // Last question — show result
+    showResult();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Update button text on last question
+  if (currentQuestion === questions.length - 1) {
+    btnNext.innerHTML = `
+      Lihat Hasil
+      <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+    `;
+  }
+}
+
+/**
+ * Skips current question (defaults to No / 0 points).
+ */
+function skipQuestion() {
+  answers[currentQuestion] = 0;
+  goNext();
+}
+
+/**
+ * Resets the quiz to question 1.
+ */
+function resetQuiz() {
+  currentQuestion = 0;
+  answers.fill(null);
+
+  // Reset button text
+  btnNext.innerHTML = `
+    Selanjutnya
+    <span class="material-symbols-outlined" data-icon="trending_flat">trending_flat</span>
+  `;
+
+  // Show quiz elements, hide result
+  questionCanvas.classList.remove('hidden');
+  progressSection.classList.remove('hidden');
+  actionArea.classList.remove('hidden');
+  resultSection.classList.add('hidden');
+
+  updateProgress(0);
+  renderQuestion(0);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================
+// EVENT LISTENERS
+// ============================================================
+
+btnNext.addEventListener('click', goNext);
+btnSkip.addEventListener('click', skipQuestion);
+
+// ============================================================
+// INITIALIZATION
+// ============================================================
+updateProgress(0);
+renderQuestion(0);
+
+</script>
+</body></html>

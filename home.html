@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Lexend:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#b14b6f",
+                    "inverse-surface": "#2c3228",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb1c7",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#e9f0e1",
+                    "surface-container-high": "#e3ebdc",
+                    "primary": "#0d631b",
+                    "secondary-container": "#cfe6f2",
+                    "surface-bright": "#f5fced",
+                    "surface-container-low": "#eff6e7",
+                    "inverse-primary": "#88d982",
+                    "primary-fixed-dim": "#88d982",
+                    "tertiary-fixed": "#ffd9e2",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#171d14",
+                    "on-tertiary-fixed-variant": "#7f2448",
+                    "surface-tint": "#1b6d24",
+                    "on-primary-fixed-variant": "#005312",
+                    "surface-container-highest": "#dee5d6",
+                    "primary-container": "#2e7d32",
+                    "outline-variant": "#bfcaba",
+                    "on-primary-container": "#cbffc2",
+                    "tertiary": "#923357",
+                    "surface": "#f5fced",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#4c616c",
+                    "outline": "#707a6c",
+                    "on-secondary-container": "#526772",
+                    "on-background": "#171d14",
+                    "on-surface-variant": "#40493d",
+                    "secondary-fixed-dim": "#b4cad6",
+                    "on-secondary-fixed-variant": "#354a53",
+                    "on-tertiary-container": "#ffedf0",
+                    "on-secondary-fixed": "#071e27",
+                    "background": "#f5fced",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#a3f69c",
+                    "secondary-fixed": "#cfe6f2",
+                    "surface-dim": "#d5dcce",
+                    "inverse-on-surface": "#ecf3e4",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#002204",
+                    "on-tertiary-fixed": "#3f001c",
+                    "surface-variant": "#dee5d6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Lexend"],
+                    "label": ["Lexend"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 flex items-center px-6 py-4 w-full bg-[#f5fced] dark:bg-slate-950 tonal-shift bg-surface-container-low">
+<div class="flex items-center gap-4">
+<a href="home.html" class="material-symbols-outlined text-green-800 dark:text-green-400 active:scale-95 duration-200">arrow_back</a>
+<h1 class="text-green-900 dark:text-green-100 font-bold tracking-tight font-['Manrope'] text-lg">Nutrition Expert</h1>
+</div>
+</header>
+<main class="max-w-5xl mx-auto px-6 pt-8 space-y-12">
+<!-- Hero Section: Intentional Asymmetry -->
+<section class="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+<div class="md:col-span-7 space-y-6">
+<h2 class="font-headline font-extrabold text-4xl md:text-6xl text-on-surface tracking-tight leading-tight">
+                    Cultivate your <span class="text-primary italic">vitality</span> with precision science.
+                </h2>
+<p class="text-on-surface-variant text-lg max-w-xl leading-relaxed">
+                    Move beyond generic diets. Our Clinical Greenhouse analysis uses biological data to tailor your nutrition for sustainable growth and energy.
+                </p>
+<div class="pt-4 flex flex-wrap gap-4">
+<a href="questionnaire_daily_veggies/code.html" class="px-8 py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-semibold rounded-full shadow-lg hover:shadow-primary/20 transition-all active:scale-95 flex items-center gap-2">
+                        Start Analysis
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+<a href="result_healthy_diet/code.html" class="px-8 py-4 bg-transparent text-on-surface font-semibold rounded-full border border-outline-variant/30 hover:bg-surface-container-low transition-all active:scale-95">
+                        View Sample
+                    </a>
+</div>
+</div>
+<div class="md:col-span-5 relative">
+<div class="aspect-square rounded-[3rem] overflow-hidden rotate-3 hover:rotate-0 transition-transform duration-500 shadow-2xl">
+<img alt="Healthy Bowl" class="w-full h-full object-cover" data-alt="Close-up of a vibrant Mediterranean salad bowl with fresh greens, chickpeas, and seeds in soft natural morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIdBr2LM6oVl_rsyXUFKFdXtlRMSMog7eYwyhsvpFyNwTPLA3-_-DmGLrq_-lia3nNIk332RGarWsesWnSz5-oBEedNuAAxKCJU8uF-f5G9QVJE_o3FVBK0H-A8SR1jFJsLYExwwjU732d406NUZg-b05hCz_2nU5n0Ky0isT1j27pHDW7YfiZFdy1tPNLwvjO-TKIQWyEYraiWHgwC0k64WDELKii8IzHR7yfiEvtblYdfnD8tc1IGvtDPqQrm5RNtNN0-kVUPaY"/>
+</div>
+<!-- Glassmorphism Floating Stat -->
+<div class="absolute -bottom-6 -left-6 glass-card p-6 rounded-xl shadow-xl space-y-1 border border-white/20">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-headline font-bold">94% Accuracy</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-wider">Expert Bio-Matching</p>
+</div>
+</div>
+</section>
+<!-- Explanation: Bento Grid Style -->
+<section class="space-y-8">
+<div class="flex flex-col md:flex-row justify-between items-end gap-4">
+<div class="space-y-2">
+<h3 class="font-headline font-bold text-2xl">The Expert System</h3>
+<p class="text-on-surface-variant">Three layers of analysis for one complete picture.</p>
+</div>
+<div class="h-[2px] flex-grow mx-8 mb-3 bg-surface-container-highest hidden md:block"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Step 1 -->
+<div class="bg-surface-container-low p-8 rounded-3xl space-y-4 group hover:bg-surface-container-highest transition-colors duration-300">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">biotech</span>
+</div>
+<h4 class="font-headline font-bold text-xl">Data Intake</h4>
+<p class="text-on-surface-variant leading-relaxed">We collect your biometric markers and dietary history to map your current baseline.</p>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-low p-8 rounded-3xl space-y-4 group hover:bg-surface-container-highest transition-colors duration-300">
+<div class="w-12 h-12 rounded-2xl bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h4 class="font-headline font-bold text-xl">AI Modeling</h4>
+<p class="text-on-surface-variant leading-relaxed">Our Greenhouse algorithm cross-references your profile with clinical nutrition benchmarks.</p>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-low p-8 rounded-3xl space-y-4 group hover:bg-surface-container-highest transition-colors duration-300">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+</div>
+<h4 class="font-headline font-bold text-xl">Expert Plan</h4>
+<p class="text-on-surface-variant leading-relaxed">Receive a dynamic nutrition blueprint that evolves as your body changes over time.</p>
+</div>
+</div>
+</section>
+<!-- Illustration / CTA Section -->
+<section class="bg-surface-container-lowest rounded-[2.5rem] overflow-hidden flex flex-col md:flex-row shadow-sm">
+<div class="p-10 md:p-16 space-y-6 flex-1">
+<div class="inline-flex items-center gap-2 bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                    Premium Insights
+                </div>
+<h3 class="font-headline font-extrabold text-3xl leading-snug">Understand the 'Why' behind every nutrient.</h3>
+<p class="text-on-surface-variant leading-relaxed text-lg">
+                    We don't just tell you what to eat. We explain the metabolic impact of every recommendation, turning your phone into a portable nutrition expert.
+                </p>
+<div class="pt-2">
+<div class="flex -space-x-4">
+<img alt="user 1" class="w-12 h-12 rounded-full border-4 border-surface-container-lowest object-cover" data-alt="Portrait of a smiling young woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzGz3NL6bV4qWB2-y7wIVDm2x7Ee7zP6bGXqYYa1vo-hAL6SNoMFJRRLpwMcrCvVdcPtMwHAZ0PV6gaQZSA-X_QKMLN75urm6fJAhdLQMELrRnyOY4HqwWBKdhKArUCYo05JHqyTUfkXN7D7JZQe3QFGgbu2HxXGbYMTTTLE-Hvs3-vC8H9190nU1IrXnLxfZwqWCigPQ_FUSj_GwcGxM_AY_kFVA86fAmYyE_R_DGKjiWu1pZtPVo5SQE2yRW22KFoLkJ6jkD67w"/>
+<img alt="user 2" class="w-12 h-12 rounded-full border-4 border-surface-container-lowest object-cover" data-alt="Portrait of a middle-aged man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdjwuC8lx2NubqnObW6k-3521nT9rhHZdGwQAO5ZrHot2_EcYsplFFTj24xyUF_dPsQUqqM3iTi02XL9j3CN_wqCnUN1HYi7XUT-FE49uHH00bRsYHK3zLKilH4mVal8GEMZO-22bshGYflBpmT9Je2PGzV8eEyFakGoVTH5BH0BH7lZIo8iDGI4GiS7b1VC984YXEwhBqjPyMeAP1-XgFHNA6MbBTttDWACbNE5b_kAMsFn10rsfnseDP51_jfl1jTudVtx0RR08"/>
+<img alt="user 3" class="w-12 h-12 rounded-full border-4 border-surface-container-lowest object-cover" data-alt="Portrait of a young man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOebrcsGEw1ykfVx7G8hoSaDBe_1CGiLjcx__6h2QmsEMtmTUrUKwxsAuBpgZBWw-25IPZiEmBAPRVdot5TE9tX_5PRhUtGpgrCFdh9elhrsAZbJPvmGxBf676eAjbgkp-M_4wOanZvEiyUpmLqxBMolgHWiClB4j_mfD342F8tpqdu3l0QoYo55W6uQKvifyOuXCQ_lLiypKTlXzrbdoAVE6UynrcTcBTEIb_vT-8x6ihCw1N5xaMH8BWz64MbV-1OtoK78R2YzI"/>
+<div class="w-12 h-12 rounded-full border-4 border-surface-container-lowest bg-surface-container-highest flex items-center justify-center text-xs font-bold text-on-surface-variant">+12k</div>
+</div>
+<p class="mt-4 text-sm font-medium text-on-surface-variant italic">Joined by 12,000+ health enthusiasts this month.</p>
+</div>
+</div>
+<div class="flex-1 bg-primary relative min-h-[300px]">
+<img alt="Nutrition Layout" class="w-full h-full object-cover mix-blend-multiply opacity-80" data-alt="Artistic flat lay of various green vegetables and grains on a rustic dark surface with moody professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYUVAYX1683NgwyhauSzEHjuhp_xPb71exmL5JlooDlUHEHbdmcQoUWwa-lN_yN2u5cMZGOSUA76fCEWTq6sTC82A-nl3doQJBqbFBuihxqywzOhK0Fbzv7DtF9ZBE0jnC98CczQlL7j3gM-BsVNNT-UsDJj1Sb7-_yVFNiwFasxlwVU26AipRo-sAY9BvglGCeyYzGcdFht8PbktkB_10S4pg6VBAd_1vHwQwY_SjhFP4eraLYoHhWpEaF-2JzPeShdBsHrDg3Ao"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-white/10 backdrop-blur-md p-8 rounded-full border border-white/20">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-3xl bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_-4px_24px_0_rgba(76,97,108,0.1)] flex justify-around items-center px-4 pb-6 pt-3 w-full">
+<a class="flex flex-col items-center justify-center bg-green-100 dark:bg-green-900/40 text-green-900 dark:text-green-100 rounded-full px-5 py-1 transition-all duration-300 ease-out" href="home.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-['Lexend'] text-[11px] font-medium">Plan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-green-700 dark:hover:text-green-300 transition-all duration-300 ease-out" href="nutrition_log/code.html">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-['Lexend'] text-[11px] font-medium">Log</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-green-700 dark:hover:text-green-300 transition-all duration-300 ease-out" href="questionnaire_daily_veggies/code.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Lexend'] text-[11px] font-medium">Quiz</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-green-700 dark:hover:text-green-300 transition-all duration-300 ease-out" href="result_healthy_diet/code.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Lexend'] text-[11px] font-medium">Result</span>
+</a>
+</nav>
+<!-- Floating Action Button (FAB) - Suppression Logic: Included only on Home -->
+<a href="questionnaire_daily_veggies/code.html" class="fixed bottom-28 right-6 w-16 h-16 bg-primary text-on-primary rounded-2xl shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-3xl">chat_bubble</span>
+</a>
+<script>
+// ============================================================
+// SECURITY: Session Access Control
+// ============================================================
+// Home page is the ENTRY POINT — set session token on load
+sessionStorage.setItem('nutrition_session', 'active');
+// Clear quiz completion when visiting home (fresh start)
+sessionStorage.removeItem('quiz_completed');
+</script>
+</body></html>

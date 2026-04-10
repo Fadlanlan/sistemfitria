@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Lexend:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#b14b6f",
+                    "inverse-surface": "#2c3228",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb1c7",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#e9f0e1",
+                    "surface-container-high": "#e3ebdc",
+                    "primary": "#0d631b",
+                    "secondary-container": "#cfe6f2",
+                    "surface-bright": "#f5fced",
+                    "surface-container-low": "#eff6e7",
+                    "inverse-primary": "#88d982",
+                    "primary-fixed-dim": "#88d982",
+                    "tertiary-fixed": "#ffd9e2",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#171d14",
+                    "on-tertiary-fixed-variant": "#7f2448",
+                    "surface-tint": "#1b6d24",
+                    "on-primary-fixed-variant": "#005312",
+                    "surface-container-highest": "#dee5d6",
+                    "primary-container": "#2e7d32",
+                    "outline-variant": "#bfcaba",
+                    "on-primary-container": "#cbffc2",
+                    "tertiary": "#923357",
+                    "surface": "#f5fced",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#4c616c",
+                    "outline": "#707a6c",
+                    "on-secondary-container": "#526772",
+                    "on-background": "#171d14",
+                    "on-surface-variant": "#40493d",
+                    "secondary-fixed-dim": "#b4cad6",
+                    "on-secondary-fixed-variant": "#354a53",
+                    "on-tertiary-container": "#ffedf0",
+                    "on-secondary-fixed": "#071e27",
+                    "background": "#f5fced",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#a3f69c",
+                    "secondary-fixed": "#cfe6f2",
+                    "surface-dim": "#d5dcce",
+                    "inverse-on-surface": "#ecf3e4",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#002204",
+                    "on-tertiary-fixed": "#3f001c",
+                    "surface-variant": "#dee5d6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Lexend"],
+                    "label": ["Lexend"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-gradient {
+            background: linear-gradient(135deg, #0d631b 0%, #2e7d32 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 flex items-center px-6 py-4 w-full bg-[#f5fced] dark:bg-slate-950 no-border tonal-shift bg-surface-container-low">
+<a href="../home.html" class="mr-4 text-green-800 dark:text-green-400 hover:bg-green-50 dark:hover:bg-slate-900 transition-colors p-2 rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</a>
+<h1 class="text-green-900 dark:text-green-100 font-bold tracking-tight font-['Manrope'] font-bold text-lg">Nutrition Expert</h1>
+</header>
+<main class="max-w-screen-xl mx-auto px-6 pt-8 pb-32">
+<!-- Hero Diagnosis Section -->
+<section class="relative grid md:grid-cols-2 gap-12 items-center mb-16">
+<div class="order-2 md:order-1">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-fixed text-on-primary-fixed mb-6">
+<span class="material-symbols-outlined text-[20px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label font-semibold text-sm">Diagnosis Berhasil</span>
+</div>
+<h2 class="font-headline font-extrabold text-5xl md:text-7xl text-on-surface leading-tight mb-6">Pola Makan Sehat</h2>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed max-w-lg">
+                    Selamat! Anda telah menjaga keseimbangan nutrisi yang luar biasa. Berdasarkan analisis kami, asupan makronutrisi dan frekuensi serat Anda berada di jalur optimal untuk kesehatan jangka panjang.
+                </p>
+<div class="mt-10 flex flex-wrap gap-4">
+<a href="../questionnaire_daily_veggies/code.html" class="editorial-gradient text-on-primary font-label font-semibold px-8 py-4 rounded-full active:scale-95 transition-all shadow-lg shadow-primary/20">
+                        Mulai Tes Baru
+                    </a>
+<a href="../home.html" class="border border-outline-variant text-on-surface font-label font-semibold px-8 py-4 rounded-full hover:bg-surface-container-low transition-all">
+                        Kembali ke Beranda
+                    </a>
+</div>
+</div>
+<div class="order-1 md:order-2 flex justify-center relative">
+<div class="absolute -z-10 w-[120%] h-[120%] bg-primary/5 blur-[100px] rounded-full"></div>
+<div class="relative w-full max-w-md aspect-square rounded-[3rem] overflow-hidden rotate-3 shadow-2xl">
+<img alt="Fresh healthy salad bowl" class="w-full h-full object-cover" data-alt="vibrant healthy salad bowl with avocado, greens, and seeds on a light marble surface in soft editorial lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy21DVUTBaI0tdgRpWTDT4QKwlQYKoAT3nZlem0qdIj8Qm_41NTcrPw0_70AvmjHi9Mz0dU1_cxDF3VxQj_qS5PtP8tCnG-Ml2QBXqHTQqwjeuyIam7bhm9DX3exerNVoPNjm3zw1hTXZytGFHpKj3Q057DLhc7kkYmElv2947pSkzuKie_uByC71-9MDqsfdzSiRAO4t-AkPRMwoeI5-1PJEeGMcK5ry-Epk62g1XeMV88gHVq5Qgy9jWp13qboma7vPucqEO-UA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-6 left-6 text-white">
+<span class="material-symbols-outlined text-4xl" data-icon="celebration" style="font-variation-settings: 'FILL' 1;">celebration</span>
+</div>
+</div>
+<!-- Asymmetric Floating Stat -->
+<div class="absolute -bottom-6 -left-6 glass-panel p-6 rounded-3xl shadow-xl border border-white/40 max-w-[200px]">
+<p class="font-label text-xs text-secondary mb-1">Skor Nutrisi</p>
+<p class="font-headline font-extrabold text-3xl text-primary">92/100</p>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mt-3">
+<div class="bg-primary h-full rounded-full w-[92%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Insights -->
+<section class="mb-16">
+<h3 class="font-headline font-bold text-2xl mb-8">Mengapa ini sehat?</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="col-span-1 md:col-span-2 bg-surface-container-low p-8 rounded-3xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="energy_savings_leaf">energy_savings_leaf</span>
+<h4 class="font-headline font-bold text-xl mb-4">Kepadatan Nutrisi Tinggi</h4>
+<p class="font-body text-on-surface-variant">Pilihan makanan Anda kaya akan mikronutrisi esensial seperti Vitamin A, C, dan Magnesium yang mendukung sistem imun dan energi harian.</p>
+</div>
+<div class="mt-8 flex gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-xs font-label rounded-full">Bayam</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-xs font-label rounded-full">Almond</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-xs font-label rounded-full">Ikan Salmon</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-tertiary-container text-on-tertiary-container p-8 rounded-3xl">
+<span class="material-symbols-outlined text-4xl mb-6" data-icon="monitoring">monitoring</span>
+<h4 class="font-headline font-bold text-xl mb-4">Glikemik Stabil</h4>
+<p class="font-body opacity-90">Karbohidrat kompleks yang Anda konsumsi menjaga kadar gula darah tetap stabil, menghindari 'energy crash' di sore hari.</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-secondary-container text-on-secondary-container p-8 rounded-3xl">
+<span class="material-symbols-outlined text-4xl mb-6" data-icon="water_drop">water_drop</span>
+<h4 class="font-headline font-bold text-xl mb-4">Hidrasi Optimal</h4>
+<p class="font-body opacity-90">Pola konsumsi air Anda sangat baik, mendukung fungsi kognitif dan kesehatan kulit Anda secara alami.</p>
+</div>
+<!-- Card 4 -->
+<div class="col-span-1 md:col-span-2 bg-surface-container-highest p-8 rounded-3xl flex items-center gap-8">
+<img alt="Woman smiling while eating fruit" class="w-32 h-32 rounded-2xl object-cover hidden sm:block" data-alt="happy young woman enjoying a bowl of colorful fruit salad, morning sunlight, lifestyle shot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvnT5DeZEdz4yXCyGfifvzedn-NA1ZDlMgoFW-I4n-gLLoD1yDkE0yifBnwcb724q2_P0xx6fZ1mPwc2IGyvSuGbg3Ii_yz5QHOHnP274eoq6f5KcE1vOHW5zc32GCOROKG1i0ofsN0ZCZA2nlvWMMmRs65_mfkTku8Mg-PR_OG8siLJc8IxR-2kqRs7qLyYPRC6IRFEJRTCIK4McbzKJ1_7SIO2DKiyjAD7S_CIRk5QwpcRtWDlQUnqzRzE3pdENGjfITKEK6jwQ"/>
+<div>
+<h4 class="font-headline font-bold text-xl mb-2">Respon Metabolik</h4>
+<p class="font-body text-on-surface-variant">Waktu makan yang teratur membantu ritme sirkadian metabolisme Anda bekerja dengan efisiensi maksimal.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Solutions & Tips -->
+<section class="bg-surface-container-lowest p-10 rounded-[3rem] shadow-sm border border-outline-variant/10 mb-16">
+<div class="max-w-3xl mx-auto">
+<h3 class="font-headline font-extrabold text-3xl mb-10 text-center">Rekomendasi Spesialis</h3>
+<div class="space-y-10">
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="restaurant_menu">restaurant_menu</span>
+</div>
+<div>
+<h5 class="font-headline font-bold text-lg mb-2">Variasi Protein Nabati</h5>
+<p class="font-body text-on-surface-variant leading-relaxed">Cobalah untuk menambahkan tempe atau edamame 2-3 kali seminggu untuk meningkatkan profil asam amino tanpa lemak jenuh berlebih.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="fitness_center">fitness_center</span>
+</div>
+<div>
+<h5 class="font-headline font-bold text-lg mb-2">Sinkronisasi Olahraga</h5>
+<p class="font-body text-on-surface-variant leading-relaxed">Untuk memaksimalkan pola makan sehat ini, lakukan latihan beban ringan 30 menit setelah konsumsi karbohidrat utama Anda.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="dark_mode">dark_mode</span>
+</div>
+<div>
+<h5 class="font-headline font-bold text-lg mb-2">Optimalkan Jendela Tidur</h5>
+<p class="font-body text-on-surface-variant leading-relaxed">Selesaikan makan malam terakhir Anda minimal 3 jam sebelum tidur untuk mendukung hormon leptin bekerja optimal.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Retake Test Section -->
+<section class="text-center py-12">
+<h4 class="font-headline font-bold text-xl mb-4">Ingin memperbarui profil Anda?</h4>
+<p class="font-body text-on-surface-variant mb-8 max-w-md mx-auto">Jika ada perubahan gaya hidup atau target kesehatan baru, Anda dapat mengulang tes kapan saja.</p>
+<a href="../questionnaire_daily_veggies/code.html" class="group inline-flex items-center gap-3 text-primary font-label font-bold text-lg hover:gap-5 transition-all">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+                Retake Test
+            </a>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-3xl bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_-4px_24px_0_rgba(76,97,108,0.1)] flex justify-around items-center px-4 pb-6 pt-3 w-full">
+<a href="../home.html" class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-green-700 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-['Lexend'] text-[11px] font-medium mt-1">Plan</span>
+</a>
+<a href="../nutrition_log/code.html" class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-green-700 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-['Lexend'] text-[11px] font-medium mt-1">Log</span>
+</a>
+<a href="../questionnaire_daily_veggies/code.html" class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-green-700 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Lexend'] text-[11px] font-medium mt-1">Quiz</span>
+</a>
+<a href="../result_healthy_diet/code.html" class="flex flex-col items-center justify-center bg-green-100 dark:bg-green-900/40 text-green-900 dark:text-green-100 rounded-full px-5 py-1 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-['Lexend'] text-[11px] font-medium mt-1">Result</span>
+</a>
+</nav>
+<script>
+// ============================================================
+// SECURITY: Access Control — Must complete quiz first
+// ============================================================
+(function() {
+  const hasSession = sessionStorage.getItem('nutrition_session');
+  const quizDone = sessionStorage.getItem('quiz_completed');
+  
+  if (!hasSession) {
+    document.body.innerHTML = '';
+    alert('⚠️ Akses ditolak!\nSilakan masuk melalui halaman utama terlebih dahulu.');
+    window.location.href = '../home.html';
+  } else if (!quizDone) {
+    document.body.innerHTML = '';
+    alert('⚠️ Akses ditolak!\nSilakan selesaikan quiz terlebih dahulu untuk melihat hasil.');
+    window.location.href = '../questionnaire_daily_veggies/code.html';
+  }
+})();
+</script>
+</body></html>
